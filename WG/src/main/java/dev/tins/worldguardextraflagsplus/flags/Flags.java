@@ -55,13 +55,13 @@ public final class Flags
 	
 	public final static StateFlag NETHER_PORTALS = new StateFlag("nether-portals", true);
 
-	public final static SetFlag<Material> ALLOW_BLOCK_PLACE = new SetFlag<Material>("allow-block-place", new BlockMaterialFlag(null));
-	public final static SetFlag<Material> DENY_BLOCK_PLACE = new SetFlag<Material>("deny-block-place", new BlockMaterialFlag(null));
-	public final static SetFlag<Material> ALLOW_BLOCK_BREAK = new SetFlag<Material>("allow-block-break", new BlockMaterialFlag(null));
-	public final static SetFlag<Material> DENY_BLOCK_BREAK = new SetFlag<Material>("deny-block-break", new BlockMaterialFlag(null));
+	public final static SetFlag<Material> ALLOW_BLOCK_PLACE = new MaterialTagSetFlag("allow-block-place", new BlockMaterialFlag(null));
+	public final static SetFlag<Material> DENY_BLOCK_PLACE = new MaterialTagSetFlag("deny-block-place", new BlockMaterialFlag(null));
+	public final static SetFlag<Material> ALLOW_BLOCK_BREAK = new MaterialTagSetFlag("allow-block-break", new BlockMaterialFlag(null));
+	public final static SetFlag<Material> DENY_BLOCK_BREAK = new MaterialTagSetFlag("deny-block-break", new BlockMaterialFlag(null));
 
-	public final static SetFlag<Material> DENY_ITEM_DROPS = new SetFlag<Material>("deny-item-drops", new MaterialFlag(null));
-	public final static SetFlag<Material> DENY_ITEM_PICKUP = new SetFlag<Material>("deny-item-pickup", new MaterialFlag(null));
+	public final static SetFlag<Material> DENY_ITEM_DROPS = new MaterialTagSetFlag("deny-item-drops", new MaterialFlag(null));
+	public final static SetFlag<Material> DENY_ITEM_PICKUP = new MaterialTagSetFlag("deny-item-pickup", new MaterialFlag(null));
 
 	public final static ForcedStateFlag GLIDE = new ForcedStateFlag("glide");
 	

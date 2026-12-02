@@ -19,7 +19,7 @@ WorldGuard ExtraFlags Plus (WGEFP) is a plugin extension for [WorldGuard](https:
   - *Note: `permit-completely` is replaced. Please use `disable-completely` instead.*
   - *Spear **Lunge** (packet `STAB`, including the Lunge enchant) requires **PacketEvents** or **ProtocolLib** on the server for reliable blocking; without either, Lunge may bypass region checks.*
 - **`disable-throw`** — Blocks **throwing** `EGG`, `SNOWBALL`, `ENDER_PEARL`, and `EXPERIENCE_BOTTLE`. Use `disable-completely` for tridents, wind charges, and other blocked items.
-- **`deny-item-drops`** / **`deny-item-pickup`** — Restrict specific items from being dropped or picked up (works even when WorldGuard allows drops/pickups).
+- **`deny-item-drops`** / **`deny-item-pickup`** — Restrict specific items from being dropped or picked up (works even when WorldGuard allows drops/pickups). Also accepts `#tag` entries, see below.
 
 ### 🚪 Entry Control
 
@@ -39,6 +39,7 @@ WorldGuard ExtraFlags Plus (WGEFP) is a plugin extension for [WorldGuard](https:
 ### 🧱 Block & World Interaction
 
 - **`allow-block-place`** / **`deny-block-place`** / **`allow-block-break`** / **`deny-block-break`** — Fine-grained block placement and breaking control, including bucket fill/empty and waterlogged blocks. Optional `require-membership` restricts these to region members. `all-flags-control.check-order` in `config-wgefp.yml` (default `allow-first`, or `deny-first`) controls whether the allow or deny flags are evaluated first when both are set. Waterlogged checks: `allow-block-break-settings.waterlogged-material-check` (`both` | `host` | `liquid`, default `both`).
+  - *These material lists (and `deny-item-drops` / `deny-item-pickup`) also accept Minecraft tags with a `#` prefix, e.g. `/rg flag <region> deny-block-place #shulker_boxes,#minecraft:logs,CHEST`. A tag is expanded into its materials when the flag is set (block tags first, then item tags), so the region stores plain materials. If a data pack changes a tag later, set the flag again.*
 - **`enderchest-access`** — Control ender chest access per region (like WorldGuard `chest-access`, ender chests only). Enabled by default (`all-flags-control.enderchest-access: true`); set `deny` to block.
 - **`permit-workbenches`** — Block workbench usage (anvil, crafting table, ender chest, etc.) and crafting table crafting in regions.
   - *Note: `permit-workbenches CRAFT` now only blocks crafting table (3x3) crafting, not inventory (2x2) crafting. Use the `inventory-craft` flag to block inventory crafting.*
